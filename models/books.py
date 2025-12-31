@@ -2,6 +2,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import String, Integer, Boolean
 from database import Model
 
+
 class BooksModel(Model):
     __tablename__ = "books"
 

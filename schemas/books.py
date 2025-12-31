@@ -1,6 +1,5 @@
-
-
 from pydantic import BaseModel, ConfigDict, Field
+
 
 class SBookAdd(BaseModel):
     title: str
@@ -8,6 +7,7 @@ class SBookAdd(BaseModel):
     year: int
     pages: int = Field(ge=10)
     is_read: bool = False
+
 
 class SBook(SBookAdd):
     id: int

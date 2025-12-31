@@ -10,9 +10,9 @@ DATABASE_URL = "sqlite+aiosqlite:///library.db"
 engine = create_async_engine(DATABASE_URL)
 new_session = async_sessionmaker(engine, expire_on_commit=False)
 
+
 class Model(MappedAsDataclass, DeclarativeBase):
     pass
- 
 
 
 async def get_db() -> AsyncSession:
@@ -20,4 +20,4 @@ async def get_db() -> AsyncSession:
         yield session
 
 
-SessionDep = Annotated[AsyncSession, Depends(get_db)]            
+SessionDep = Annotated[AsyncSession, Depends(get_db)]
